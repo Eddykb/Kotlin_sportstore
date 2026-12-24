@@ -1,0 +1,18 @@
+package com.example.sportstore.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.sportstore.entity.Category;
+
+@Repository
+public interface CategoryRepository extends JpaRepository<Category, Long> {
+    // Поиск по названию
+    Optional<Category> findByCategoryName(String categorName);
+
+    // Проверка существования категории
+    boolean existsByCategoryName(String categorName);
+
+}

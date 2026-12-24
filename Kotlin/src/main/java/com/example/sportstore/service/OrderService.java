@@ -1,0 +1,24 @@
+package com.example.sportstore.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.example.sportstore.entity.Order;
+import com.example.sportstore.entity.OrderStatus;
+import com.example.sportstore.entity.User;
+
+public interface OrderService {
+    List<Order> findAll();
+    Optional<Order> findById(Long id);
+    Order save(Order order);
+    Order update(Order order);
+    void deleteById(Long id);
+    List<Order> findByUser(User user);
+    List<Order> findByUserId(Long userId);
+    List<Order> findByStatus(OrderStatus status);
+    List<Order> findRecentOrders(int days);
+    Order createOrder(Long userId, List<Long> clothingIds);
+    Order updateOrderStatus(Long orderId, OrderStatus status);
+    List<Order> findByUserAndStatus(User user, OrderStatus status);
+    Double calculateOrderTotal(Long orderId);
+}
